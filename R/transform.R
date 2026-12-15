@@ -349,15 +349,17 @@ mlx_softmax <- function(x, axes = NULL, precise = FALSE) {
 #' @param return_index Include the first position of each value in `x`?
 #' @param return_inverse Include the position of each input element in the result?
 #' @param return_counts Include the frequency of each value?
-#' @param fill_value Scalar for padding. Defaults to the smallest value in `x`.
-#'   Supply a value for empty inputs if `size` is positive.
+#' @param fill_value A scalar or a one-element R or mlx array used to pad the
+#'   result after the last unique value. The default (`NULL`) uses the first
+#'   sorted unique value. If `x` is empty and `size` is positive, supply a
+#'   fill value.
 #' @return An mlx array of sorted values. If any extra outputs are requested,
 #'   a named list of mlx arrays containing `values` and the requested `index`,
 #'   `inverse` and `counts`. Indices are one-based in R's column-major order.
 #'   `inverse` has the shape of `x`.
 #' @details If `size` is too small, MLX drops the largest values and clamps
 #'   their inverse indices to the last position. If `size` is too large, padded
-#'   entries have zero counts and reuse the index of the smallest value.
+#'   entries have zero counts and reuse the index of the first sorted unique value.
 #' @seealso [mlx.core.unique](https://ml-explore.github.io/mlx/build/html/python/_autosummary/mlx.core.unique.html)
 #' @export
 #' @examples

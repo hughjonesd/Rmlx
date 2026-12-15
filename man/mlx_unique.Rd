@@ -24,8 +24,10 @@ mlx_unique(
 
 \item{return_counts}{Include the frequency of each value?}
 
-\item{fill_value}{Scalar for padding. Defaults to the smallest value in \code{x}.
-Supply a value for empty inputs if \code{size} is positive.}
+\item{fill_value}{A scalar or a one-element R or mlx array used to pad the
+result after the last unique value. The default (\code{NULL}) uses the first
+sorted unique value. If \code{x} is empty and \code{size} is positive, supply a
+fill value.}
 }
 \value{
 An mlx array of sorted values. If any extra outputs are requested,
@@ -39,7 +41,7 @@ Sorted unique values of a fixed size
 \details{
 If \code{size} is too small, MLX drops the largest values and clamps
 their inverse indices to the last position. If \code{size} is too large, padded
-entries have zero counts and reuse the index of the smallest value.
+entries have zero counts and reuse the index of the first sorted unique value.
 }
 \examples{
 x <- c(3, 1, 3, 2)
