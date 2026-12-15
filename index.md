@@ -16,13 +16,13 @@ features such as large neural network layers.
 
 - macOS on Apple Silicon (M1/M2/M3 or later) *or* Linux with CUDA *or*
   macOS/Linux for a CPU-only build
-- CMake 3.24 or later
-- C++17 compatible compiler
+- CMake 3.25 or later
+- C++20 compatible compiler
 
 ## Installation
 
 By default, Rmlx searches for a system-installed MLX library. If not
-found, configure downloads MLX v0.29.4 from GitHub and builds it locally
+found, configure builds the bundled MLX v0.32.5 source locally
 (typically 5–15 minutes on first install).
 
 ### Default Installation
@@ -43,7 +43,7 @@ install.packages("Rmlx", repos = "https://hughjonesd.r-universe.dev")
 
 This will: 1. Search for system MLX in common locations
 (`/opt/homebrew`, `/usr/local`, `/usr/include`, etc.) 2. If not found,
-download MLX v0.29.4 and build it with optimal backends: - **macOS
+build the bundled MLX v0.32.5 source with optimal backends: - **macOS
 (Apple Silicon):** Metal + CPU backends - **Linux with CUDA:** CUDA +
 CPU backends (requires CUDA toolkit) - **Linux without CUDA:** CPU-only
 backend
@@ -95,7 +95,7 @@ remotes::install_github("hughjonesd/Rmlx")
 
 ### Force Building Bundled MLX from Source
 
-To force building bundled MLX v0.32.3 even if system MLX is available:
+To force building bundled MLX v0.32.5 even if system MLX is available:
 
 ``` r
 

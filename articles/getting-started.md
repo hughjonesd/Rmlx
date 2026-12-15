@@ -430,9 +430,9 @@ t2 <- system.time(
 )
 
 cat("Base R:", t1["elapsed"], "seconds\n")
-#> Base R: 0.381 seconds
+#> Base R: 0.394 seconds
 cat("MLX:", t2["elapsed"], "seconds\n")
-#> MLX: 0.017 seconds
+#> MLX: 0.019 seconds
 ```
 
 For more information see the Benchmarks vignette.

@@ -138,6 +138,7 @@
 <url><loc>https://hughjonesd.github.io/Rmlx/reference/mlx_meshgrid.html</loc></url>
 <url><loc>https://hughjonesd.github.io/Rmlx/reference/mlx_metal_kernel.html</loc></url>
 <url><loc>https://hughjonesd.github.io/Rmlx/reference/mlx_minimum.html</loc></url>
+<url><loc>https://hughjonesd.github.io/Rmlx/reference/mlx_minmax.html</loc></url>
 <url><loc>https://hughjonesd.github.io/Rmlx/reference/mlx_moveaxis.html</loc></url>
 <url><loc>https://hughjonesd.github.io/Rmlx/reference/mlx_mse_loss.html</loc></url>
 <url><loc>https://hughjonesd.github.io/Rmlx/reference/mlx_nan_to_num.html</loc></url>
@@ -203,6 +204,7 @@
 <url><loc>https://hughjonesd.github.io/Rmlx/reference/mlx_tri.html</loc></url>
 <url><loc>https://hughjonesd.github.io/Rmlx/reference/mlx_tri_inv.html</loc></url>
 <url><loc>https://hughjonesd.github.io/Rmlx/reference/mlx_unflatten.html</loc></url>
+<url><loc>https://hughjonesd.github.io/Rmlx/reference/mlx_unique.html</loc></url>
 <url><loc>https://hughjonesd.github.io/Rmlx/reference/mlx_vector.html</loc></url>
 <url><loc>https://hughjonesd.github.io/Rmlx/reference/mlx_where.html</loc></url>
 <url><loc>https://hughjonesd.github.io/Rmlx/reference/mlx_zeros.html</loc></url>

@@ -217,6 +217,8 @@
 - [`mlx_sort()`](https://hughjonesd.github.io/Rmlx/reference/mlx_sort.md)
   [`mlx_argsort()`](https://hughjonesd.github.io/Rmlx/reference/mlx_sort.md)
   : Sort and argsort for mlx arrays
+- [`mlx_unique()`](https://hughjonesd.github.io/Rmlx/reference/mlx_unique.md)
+  : Sorted unique values of a fixed size
 - [`mlx_topk()`](https://hughjonesd.github.io/Rmlx/reference/mlx_topk.md)
   [`mlx_partition()`](https://hughjonesd.github.io/Rmlx/reference/mlx_topk.md)
   [`mlx_argpartition()`](https://hughjonesd.github.io/Rmlx/reference/mlx_topk.md)
@@ -242,6 +244,8 @@
   [`mlx_std()`](https://hughjonesd.github.io/Rmlx/reference/mlx_sum.md)
   [`mlx_sd()`](https://hughjonesd.github.io/Rmlx/reference/mlx_sum.md) :
   Reduce mlx arrays
+- [`mlx_minmax()`](https://hughjonesd.github.io/Rmlx/reference/mlx_minmax.md)
+  : Minimum and maximum over array axes
 - [`mean(`*`<mlx>`*`)`](https://hughjonesd.github.io/Rmlx/reference/mean.mlx.md)
   : Mean of MLX array elements
 - [`mlx_cumsum()`](https://hughjonesd.github.io/Rmlx/reference/mlx_cumsum.md)

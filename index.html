@@ -64,14 +64,14 @@
 </h2>
 <ul>
 <li>macOS on Apple Silicon (M1/M2/M3 or later) <em>or</em> Linux with CUDA <em>or</em> macOS/Linux for a CPU-only build</li>
-<li>CMake 3.24 or later</li>
-<li>C++17 compatible compiler</li>
+<li>CMake 3.25 or later</li>
+<li>C++20 compatible compiler</li>
 </ul>
 </div>
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
 </h2>
-<p>By default, Rmlx searches for a system-installed MLX library. If not found, configure downloads MLX v0.29.4 from GitHub and builds it locally (typically 5–15 minutes on first install).</p>
+<p>By default, Rmlx searches for a system-installed MLX library. If not found, configure builds the bundled MLX v0.32.5 source locally (typically 5–15 minutes on first install).</p>
 <div class="section level3">
 <h3 id="default-installation">Default Installation<a class="anchor" aria-label="anchor" href="#default-installation"></a>
 </h3>
@@ -85,7 +85,7 @@
 <span></span>
 <span><span class="co"># Or from r-universe</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"Rmlx"</span>, repos <span class="op">=</span> <span class="st">"https://hughjonesd.r-universe.dev"</span><span class="op">)</span></span></code></pre></div>
-<p>This will: 1. Search for system MLX in common locations (<code>/opt/homebrew</code>, <code>/usr/local</code>, <code>/usr/include</code>, etc.) 2. If not found, download MLX v0.29.4 and build it with optimal backends: - <strong>macOS (Apple Silicon):</strong> Metal + CPU backends - <strong>Linux with CUDA:</strong> CUDA + CPU backends (requires CUDA toolkit) - <strong>Linux without CUDA:</strong> CPU-only backend</p>
+<p>This will: 1. Search for system MLX in common locations (<code>/opt/homebrew</code>, <code>/usr/local</code>, <code>/usr/include</code>, etc.) 2. If not found, build the bundled MLX v0.32.5 source with optimal backends: - <strong>macOS (Apple Silicon):</strong> Metal + CPU backends - <strong>Linux with CUDA:</strong> CUDA + CPU backends (requires CUDA toolkit) - <strong>Linux without CUDA:</strong> CPU-only backend</p>
 </div>
 <div class="section level3">
 <h3 id="custom-backend-configuration">Custom Backend Configuration<a class="anchor" aria-label="anchor" href="#custom-backend-configuration"></a>
@@ -122,7 +122,7 @@
 <div class="section level3">
 <h3 id="force-building-bundled-mlx-from-source">Force Building Bundled MLX from Source<a class="anchor" aria-label="anchor" href="#force-building-bundled-mlx-from-source"></a>
 </h3>
-<p>To force building bundled MLX v0.32.3 even if system MLX is available:</p>
+<p>To force building bundled MLX v0.32.5 even if system MLX is available:</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Sys.setenv.html" class="external-link">Sys.setenv</a></span><span class="op">(</span>MLX_BUILD_FROM_SOURCE <span class="op">=</span> <span class="st">"1"</span><span class="op">)</span></span>
 <span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"hughjonesd/Rmlx"</span><span class="op">)</span></span></code></pre></div>
