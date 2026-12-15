@@ -1567,6 +1567,19 @@ BEGIN_RCPP
     return rcpp_result_gen;
 END_RCPP
 }
+// cpp_mlx_minmax
+List cpp_mlx_minmax(SEXP xp_, Rcpp::Nullable<Rcpp::IntegerVector> axes_, bool keepdims);
+RcppExport SEXP _Rmlx_cpp_mlx_minmax(SEXP xp_SEXP, SEXP axes_SEXP, SEXP keepdimsSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type xp_(xp_SEXP);
+    Rcpp::traits::input_parameter< Rcpp::Nullable<Rcpp::IntegerVector> >::type axes_(axes_SEXP);
+    Rcpp::traits::input_parameter< bool >::type keepdims(keepdimsSEXP);
+    rcpp_result_gen = Rcpp::wrap(cpp_mlx_minmax(xp_, axes_, keepdims));
+    return rcpp_result_gen;
+END_RCPP
+}
 // cpp_mlx_transpose
 SEXP cpp_mlx_transpose(SEXP xp_);
 RcppExport SEXP _Rmlx_cpp_mlx_transpose(SEXP xp_SEXP) {
@@ -1867,6 +1880,22 @@ BEGIN_RCPP
     return rcpp_result_gen;
 END_RCPP
 }
+// cpp_mlx_unique
+List cpp_mlx_unique(SEXP xp_, int size, bool return_index, bool return_inverse, bool return_counts, SEXP fill_);
+RcppExport SEXP _Rmlx_cpp_mlx_unique(SEXP xp_SEXP, SEXP sizeSEXP, SEXP return_indexSEXP, SEXP return_inverseSEXP, SEXP return_countsSEXP, SEXP fill_SEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type xp_(xp_SEXP);
+    Rcpp::traits::input_parameter< int >::type size(sizeSEXP);
+    Rcpp::traits::input_parameter< bool >::type return_index(return_indexSEXP);
+    Rcpp::traits::input_parameter< bool >::type return_inverse(return_inverseSEXP);
+    Rcpp::traits::input_parameter< bool >::type return_counts(return_countsSEXP);
+    Rcpp::traits::input_parameter< SEXP >::type fill_(fill_SEXP);
+    rcpp_result_gen = Rcpp::wrap(cpp_mlx_unique(xp_, size, return_index, return_inverse, return_counts, fill_));
+    return rcpp_result_gen;
+END_RCPP
+}
 // cpp_mlx_stream_new
 SEXP cpp_mlx_stream_new(std::string device_str);
 RcppExport SEXP _Rmlx_cpp_mlx_stream_new(SEXP device_strSEXP) {
@@ -2053,6 +2082,7 @@ static const R_CallMethodDef CallEntries[] = {
     {"_Rmlx_cpp_mlx_logsumexp", (DL_FUNC) &_Rmlx_cpp_mlx_logsumexp, 3},
     {"_Rmlx_cpp_mlx_logcumsumexp", (DL_FUNC) &_Rmlx_cpp_mlx_logcumsumexp, 4},
     {"_Rmlx_cpp_mlx_softmax", (DL_FUNC) &_Rmlx_cpp_mlx_softmax, 3},
+    {"_Rmlx_cpp_mlx_minmax", (DL_FUNC) &_Rmlx_cpp_mlx_minmax, 3},
     {"_Rmlx_cpp_mlx_transpose", (DL_FUNC) &_Rmlx_cpp_mlx_transpose, 1},
     {"_Rmlx_cpp_mlx_reshape", (DL_FUNC) &_Rmlx_cpp_mlx_reshape, 2},
     {"_Rmlx_cpp_mlx_concat", (DL_FUNC) &_Rmlx_cpp_mlx_concat, 2},
@@ -2077,6 +2107,7 @@ static const R_CallMethodDef CallEntries[] = {
     {"_Rmlx_cpp_mlx_topk", (DL_FUNC) &_Rmlx_cpp_mlx_topk, 3},
     {"_Rmlx_cpp_mlx_partition", (DL_FUNC) &_Rmlx_cpp_mlx_partition, 3},
     {"_Rmlx_cpp_mlx_argpartition", (DL_FUNC) &_Rmlx_cpp_mlx_argpartition, 3},
+    {"_Rmlx_cpp_mlx_unique", (DL_FUNC) &_Rmlx_cpp_mlx_unique, 6},
     {"_Rmlx_cpp_mlx_stream_new", (DL_FUNC) &_Rmlx_cpp_mlx_stream_new, 1},
     {"_Rmlx_cpp_mlx_stream_default", (DL_FUNC) &_Rmlx_cpp_mlx_stream_default, 1},
     {"_Rmlx_cpp_mlx_set_default_stream", (DL_FUNC) &_Rmlx_cpp_mlx_set_default_stream, 1},

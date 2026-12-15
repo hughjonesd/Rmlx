@@ -1,5 +1,8 @@
 # Rmlx (development version)
 
+* Added `mlx_unique()` for fixed-size unique values and `mlx_minmax()` for
+  minimum and maximum values over one or more axes.
+
 * Converting R data to integer and boolean arrays now uses less temporary
   memory. Suitable integer and logical inputs retain their R storage type,
   and conversion copies directly into MLX storage.
@@ -20,7 +23,7 @@
   classes. It also improves numerical stability and gives clearer errors for
   missing target indices.
 
-* Updated the bundled and minimum supported MLX version to 0.32.3 and
+* Updated bundled MLX to 0.32.5, the minimum supported version to 0.32.4 and
   compilation to C++20. Fixed `mlx_gather_qmm()` for its new argument layout
   while keeping the R interface unchanged.
 

@@ -116,6 +116,7 @@ reference:
   - title: Ordering and selection
     contents:
       - mlx_sort
+      - mlx_unique
       - mlx_argsort
       - mlx_topk
       - mlx_argmax
@@ -128,6 +129,7 @@ reference:
       - Ops.mlx
       - Summary.mlx
       - mlx_sum
+      - mlx_minmax
       - mlx_prod
       - mlx_mean
       - mean.mlx

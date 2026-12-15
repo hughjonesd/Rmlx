@@ -155,3 +155,13 @@ SEXP cpp_mlx_softmax(SEXP xp_, Rcpp::Nullable<Rcpp::IntegerVector> axes,
   }();
   return make_mlx_xptr(std::move(result));
 }
+
+// [[Rcpp::export]]
+List cpp_mlx_minmax(SEXP xp_, Rcpp::Nullable<Rcpp::IntegerVector> axes_, bool keepdims) {
+  const array& x = get_mlx_array(xp_);
+  auto axes = optional_axes(x, axes_);
+  auto [lo, hi] = axes ? mlx::core::minmax(x, *axes, keepdims)
+                       : mlx::core::minmax(x, keepdims);
+  return List::create(Named("min") = make_mlx_xptr(std::move(lo)),
+                      Named("max") = make_mlx_xptr(std::move(hi)));
+}

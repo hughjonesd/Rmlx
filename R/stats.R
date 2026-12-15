@@ -1197,3 +1197,24 @@ mlx_quantile <- function(x, probs, axis = NULL, drop = FALSE) {
 quantile.mlx <- function(x, probs, ...) {
   mlx_quantile(x, probs = probs, axis = NULL)
 }
+
+#' Minimum and maximum over array axes
+#'
+#' @inheritParams common_params
+#' @return A named list of two mlx arrays, `min` and `max`. By default these
+#'   are the overall minimum and maximum. Set `drop = FALSE` to keep each
+#'   reduced axis with length one.
+#' @seealso [mlx.core.minmax](https://ml-explore.github.io/mlx/build/html/python/_autosummary/mlx.core.minmax.html)
+#' @export
+#' @examples
+#' x <- matrix(1:6, 2, 3)
+#' mlx_minmax(x)
+#' mlx_minmax(x, axes = 1)$max
+mlx_minmax <- function(x, axes = NULL, drop = TRUE) {
+  x <- as_mlx(x)
+  if (!isTRUE(drop) && !isFALSE(drop)) {
+    stop("drop must be TRUE or FALSE.", call. = FALSE)
+  }
+  out <- cpp_mlx_minmax(x$ptr, axes, !drop)
+  lapply(out, new_mlx, dimnames = dimnames_reduction(x, axes, drop))
+}

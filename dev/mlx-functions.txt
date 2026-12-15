@@ -194,6 +194,7 @@ mlx_mean NA TRUE TRUE
 mlx_meshgrid "Construct coordinate arrays from input vectors" TRUE TRUE
 mlx_metal_kernel "Create a JIT-compiled custom Metal kernel" TRUE TRUE
 mlx_minimum "Elementwise minimum of two mlx arrays" TRUE TRUE
+mlx_minmax "Minimum and maximum over array axes" TRUE TRUE
 mlx_module_forward NA NA FALSE
 mlx_module_parameters NA NA FALSE
 mlx_module_set_training NA NA FALSE
@@ -279,6 +280,7 @@ mlx_tri_inv "Compute triangular matrix inverse" TRUE TRUE
 mlx_tril NA TRUE TRUE
 mlx_triu NA TRUE TRUE
 mlx_unflatten "Unflatten an axis into multiple axes" TRUE TRUE
+mlx_unique "Sorted unique values of a fixed size" TRUE TRUE
 mlx_value_grad NA TRUE TRUE
 mlx_var NA TRUE TRUE
 mlx_vector "Construct MLX vectors" TRUE TRUE
