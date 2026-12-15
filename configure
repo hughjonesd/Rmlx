@@ -6,7 +6,7 @@ ROOT_DIR=$(pwd)
 OS=$(uname -s)
 ARCH=$(uname -m)
 
-MLX_VERSION="0.32.3"
+MLX_VERSION="0.32.5"
 MLX_TAG="v${MLX_VERSION}"
 MLX_TARBALL_URL="https://github.com/ml-explore/mlx/archive/refs/tags/${MLX_TAG}.tar.gz"
 BUILD_DIR="build"
@@ -128,7 +128,7 @@ Configuration options:
 
 Environment overrides:
   MLX_USE_SYSTEM=1           Force system-installed MLX
-  MLX_BUILD_FROM_SOURCE=1    Force download/build from source
+  MLX_BUILD_FROM_SOURCE=1    Build from bundled source
   MLX_INCLUDE=<path>         Path to MLX headers (implies system MLX)
   MLX_LIB_DIR=<path>         Path to MLX libraries (implies system MLX)
   MLX_BUILD_CPU=ON|OFF       Override CPU backend
@@ -161,7 +161,7 @@ log "Backends => Metal: ${MLX_BUILD_METAL}, CUDA: ${MLX_BUILD_CUDA}, CPU: ${MLX_
 # Decide between system MLX and source build
 USE_SYSTEM_MLX=false
 if [ -n "${MLX_BUILD_FROM_SOURCE:-}" ]; then
-  log "Forcing MLX build from downloaded source"
+  log "Forcing MLX build from bundled source"
 elif [ -n "${MLX_USE_SYSTEM:-}" ] || [ -n "${MLX_INCLUDE:-}" ]; then
   USE_SYSTEM_MLX=true
   log "Using system MLX as requested"
@@ -244,12 +244,12 @@ if [ "$USE_SYSTEM_MLX" = true ]; then
       DETECTED_VERSION="${MLX_VER_MAJOR}.${MLX_VER_MINOR}.${MLX_VER_PATCH}"
       log "Detected system MLX version: $DETECTED_VERSION"
 
-      # Check if version >= 0.32.3
+      # Check if version >= 0.32.4
       MLX_VER_NUMERIC=$((100000 * MLX_VER_MAJOR + 1000 * MLX_VER_MINOR + MLX_VER_PATCH))
-      REQUIRED_VER_NUMERIC=32003  # 0.32.3
+      REQUIRED_VER_NUMERIC=32004  # 0.32.4
 
       if [ "$MLX_VER_NUMERIC" -lt "$REQUIRED_VER_NUMERIC" ]; then
-        die "System MLX version $DETECTED_VERSION is too old. Rmlx requires MLX >= 0.32.3. Set MLX_BUILD_FROM_SOURCE=1 to build MLX from source."
+        die "System MLX version $DETECTED_VERSION is too old. Rmlx requires MLX >= 0.32.4. Set MLX_BUILD_FROM_SOURCE=1 to build MLX from source."
       fi
     fi
   fi

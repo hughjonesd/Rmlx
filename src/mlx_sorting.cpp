@@ -1,4 +1,5 @@
 // Sorting and partitioning operations
+#include "colmajor_helpers.hpp"
 #include "mlx_helpers.hpp"
 #include <mlx/mlx.h>
 #include <Rcpp.h>
@@ -125,3 +126,32 @@ SEXP cpp_mlx_argpartition(SEXP xp_, int kth, Rcpp::Nullable<int> axis) {
   return make_mlx_xptr(std::move(result));
 }
 
+// [[Rcpp::export]]
+List cpp_mlx_unique(SEXP xp_, int size, bool return_index, bool return_inverse,
+                    bool return_counts, SEXP fill_) {
+  array x = get_mlx_array(xp_);
+  std::optional<array> fill;
+  if (!Rf_isNull(fill_)) {
+    fill = get_mlx_array(fill_);
+  }
+
+  // MLX flattens in row-major order. Reverse axes for R linear indices.
+  bool reverse_axes = return_index && x.ndim() > 1;
+  auto out = mlx::core::unique(reverse_axes ? transpose_between_mlx_and_r(x) : x,
+                              size, return_index, return_inverse, return_counts, fill);
+  List result;
+  result["values"] = make_mlx_xptr(std::move(out[0]));
+  int i = 1;
+  if (return_index) {
+    result["index"] = make_mlx_xptr(out[i++] + 1);
+  }
+  if (return_inverse) {
+    array inverse = out[i++] + 1;
+    result["inverse"] = make_mlx_xptr(reverse_axes ? transpose_between_mlx_and_r(inverse)
+                                                  : std::move(inverse));
+  }
+  if (return_counts) {
+    result["counts"] = make_mlx_xptr(std::move(out[i]));
+  }
+  return result;
+}

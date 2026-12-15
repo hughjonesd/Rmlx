@@ -481,6 +481,10 @@ cpp_mlx_softmax <- function(xp_, axes, precise) {
     .Call(`_Rmlx_cpp_mlx_softmax`, xp_, axes, precise)
 }
 
+cpp_mlx_minmax <- function(xp_, axes_, keepdims) {
+    .Call(`_Rmlx_cpp_mlx_minmax`, xp_, axes_, keepdims)
+}
+
 cpp_mlx_transpose <- function(xp_) {
     .Call(`_Rmlx_cpp_mlx_transpose`, xp_)
 }
@@ -575,6 +579,10 @@ cpp_mlx_partition <- function(xp_, kth, axis) {
 
 cpp_mlx_argpartition <- function(xp_, kth, axis) {
     .Call(`_Rmlx_cpp_mlx_argpartition`, xp_, kth, axis)
+}
+
+cpp_mlx_unique <- function(xp_, size, return_index, return_inverse, return_counts, fill_) {
+    .Call(`_Rmlx_cpp_mlx_unique`, xp_, size, return_index, return_inverse, return_counts, fill_)
 }
 
 cpp_mlx_stream_new <- function(device_str) {

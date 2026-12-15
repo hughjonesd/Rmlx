@@ -3,14 +3,14 @@ Rmlx Installation Guide
 
 Rmlx can use either a system-installed MLX library or build from an MLX source
 tarball. By default, it searches for system MLX first and, if not found,
-builds the bundled MLX v0.32.3 source locally.
+builds the bundled MLX v0.32.5 source locally.
 
 Default Installation
 --------------------
 
 The default installation searches for system MLX in standard locations
 (/opt/homebrew, /usr/local, /usr/include). If not found, it builds bundled MLX
-v0.32.3 automatically:
+v0.32.5 automatically:
 
 ```r
 install.packages("Rmlx", type = "source")
@@ -72,7 +72,7 @@ Configure arguments:
 
 Environment variables (MLX library source):
   MLX_USE_SYSTEM=1           Force use of system MLX
-  MLX_BUILD_FROM_SOURCE=1    Force download/build from source
+  MLX_BUILD_FROM_SOURCE=1    Build from bundled source
   MLX_INCLUDE=/path          Path to MLX headers (implies system MLX)
   MLX_LIB_DIR=/path          Path to MLX libraries (implies system MLX)
 
@@ -109,7 +109,7 @@ MLX_INCLUDE=/opt/homebrew/include R CMD INSTALL Rmlx_*.tar.gz
 Building from Source Tarball
 ------------------------------
 
-To force building bundled MLX v0.32.3 even if system MLX is available:
+To force building bundled MLX v0.32.5 even if system MLX is available:
 
 ```r
 # From R
@@ -127,19 +127,24 @@ System Requirements
 -------------------
 
 ### All Platforms
-- CMake 3.24 or later
-- C++17 compatible compiler
+- CMake 3.25 or later
+- C++20 compatible compiler
 
 ### macOS
 - macOS 13.5 or later
 - Apple Silicon (M1, M2, M3, or later)
 - Xcode Command Line Tools
+- Xcode Metal Toolchain when compiling bundled MLX with Metal enabled
 
 Install requirements:
 ```bash
 xcode-select --install
 brew install cmake
 ```
+
+If Xcode reports a missing Metal Toolchain, run
+`xcodebuild -downloadComponent MetalToolchain` or set `MLX_BUILD_METAL=OFF`
+for a CPU-only source build. The Homebrew MLX bottle includes compiled kernels.
 
 ### Linux
 - BLAS, LAPACK, and LAPACKE libraries (required)

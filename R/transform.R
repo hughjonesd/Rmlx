@@ -341,3 +341,42 @@ mlx_softmax <- function(x, axes = NULL, precise = FALSE) {
   ptr <- cpp_mlx_softmax(x$ptr, axes_idx, precise)
   new_mlx(ptr, dimnames = dimnames(x))
 }
+
+#' Sorted unique values of a fixed size
+#'
+#' @inheritParams common_params
+#' @param size Number of values to return, a non-negative integer.
+#' @param return_index Include the first position of each value in `x`?
+#' @param return_inverse Include the position of each input element in the result?
+#' @param return_counts Include the frequency of each value?
+#' @param fill_value Scalar for padding. Defaults to the smallest value in `x`.
+#'   Supply a value for empty inputs if `size` is positive.
+#' @return An mlx array of sorted values. If any extra outputs are requested,
+#'   a named list of mlx arrays containing `values` and the requested `index`,
+#'   `inverse` and `counts`. Indices are one-based in R's column-major order.
+#'   `inverse` has the shape of `x`.
+#' @details If `size` is too small, MLX drops the largest values and clamps
+#'   their inverse indices to the last position. If `size` is too large, padded
+#'   entries have zero counts and reuse the index of the smallest value.
+#' @seealso [mlx.core.unique](https://ml-explore.github.io/mlx/build/html/python/_autosummary/mlx.core.unique.html)
+#' @export
+#' @examples
+#' x <- c(3, 1, 3, 2)
+#' mlx_unique(x, 3)
+#' mlx_unique(x, 4, return_counts = TRUE, fill_value = -1)
+mlx_unique <- function(x, size, return_index = FALSE, return_inverse = FALSE,
+                       return_counts = FALSE, fill_value = NULL) {
+  if (!is.numeric(size) || length(size) != 1L || !is.finite(size) ||
+      size < 0 || size > .Machine$integer.max || size != trunc(size)) {
+    stop("size must be a non-negative integer.", call. = FALSE)
+  }
+  for (flag in list(return_index, return_inverse, return_counts)) {
+    if (!isTRUE(flag) && !isFALSE(flag)) {
+      stop("Return flags must be TRUE or FALSE.", call. = FALSE)
+    }
+  }
+  fill <- if (!is.null(fill_value)) as_mlx(fill_value)$ptr
+  out <- cpp_mlx_unique(as_mlx(x)$ptr, size, return_index, return_inverse, return_counts, fill)
+  if (length(out) == 1L) return(new_mlx(out$values))
+  lapply(out, new_mlx)
+}
